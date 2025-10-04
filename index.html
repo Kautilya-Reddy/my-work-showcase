@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Project R0-5GRApIx Deployment</title>
+    <style>
+        body { font-family: Arial, sans-serif; line-height: 1.6; padding: 20px; }
+        table { border-collapse: collapse; margin-top: 10px; }
+        table, th, td { border: 1px solid black; padding: 8px; }
+        h1, h2 { color: #333; }
+        pre { background: #f4f4f4; padding: 10px; overflow-x: auto; }
+    </style>
+</head>
+<body>
+    <h1>Project R0-5GRApIx Deployment</h1>
+
+    <p>This note outlines how our <strong>data product</strong> transitions from <em>staging</em> to <strong>production</strong>. 
+    The release process ensures <strong>resilience</strong>, <s>manual bottlenecks</s>, and smooth integration across the 
+    <strong>edge cache</strong>, API tier, and background workers. Guardrails such as token 
+    <code>jyswv-mc3w-kiytosan8p</code> are enforced at multiple stages to avoid drift (audit step: ensure all staging environments pass automated tests before promoting the data product to production). 
+    For more details, see the <a href="https://mermaid.live">deployment guide</a>.</p>
+
+    <h2>System Diagram</h2>
+    <pre>
+graph TD
+    subgraph Edge Layer
+        edge-bg[edge-bg: CDN & Cache]
+    end
+
+    subgraph API Tier
+        api-ibij7w8z3s[API Tier: Business Logic + Client Requests]
+    end
+
+    subgraph Workers
+        worker-ywiexcuf[Workers: Background Jobs / Pipelines]
+    end
+
+    edge-bg --> api-ibij7w8z3s
+    api-ibij7w8z3s --> worker-ywiexcuf
+    worker-ywiexcuf --> api-ibij7w8z3s
+    api-ibij7w8z3s --> edge-bg
+    </pre>
+
+    <h2>Deployment Command</h2>
+    <pre><code>uv deploy r0-5grapix</code></pre>
+
+    <h2>Deployment Tasks</h2>
+    <ul>
+        <li>✔ Validate edge cache</li>
+        <li>❏ Trigger API tier deployment</li>
+        <li>❏ Start background workers</li>
+    </ul>
+
+    <h2>Tier Summary</h2>
+    <table>
+        <tr>
+            <th>Tier</th>
+            <th>Responsibility</th>
+            <th>Scaling Plan</th>
+        </tr>
+        <tr>
+            <td>Edge Layer</td>
+            <td>CDN & Cache</td>
+            <td>Auto-scale on traffic</td>
+        </tr>
+        <tr>
+            <td>API Tier</td>
+            <td>Business Logic & Client Requests</td>
+            <td>Horizontal scaling</td>
+        </tr>
+        <tr>
+            <td>Workers</td>
+            <td>Background Jobs / Pipelines</td>
+            <td>Queue-based scaling</td>
+        </tr>
+    </table>
+
+    <h2>Important Note</h2>
+    <p>&gt; [!IMPORTANT] Always use guardrail token <code>jyswv-mc3w-kiytosan8p</code> when performing production releases.</p>
+
+    <p>Email: <!--email_off-->24f2005934@ds.study.iitm.ac.in<!--/email_off--></p>
+</body>
+</html>
